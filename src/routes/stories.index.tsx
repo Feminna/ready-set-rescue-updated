@@ -21,7 +21,7 @@ function Stories() {
   return (
     <>
       <PageHeader eyebrow="Memory Library" title="Stories of Kindred Valley">Every choice matters. Replay to discover other paths.</PageHeader>
-      <div className="mx-auto -mt-8 max-w-5xl px-4 pb-16">
+      <div className="relative z-10 mx-auto -mt-8 max-w-5xl px-4 pb-16">
         <div className="grid gap-5 md:grid-cols-2">
           {STORIES.map((st, i) => (
             <Link key={st.id} to="/stories/$storyId" params={{ storyId: st.id }} className="parchment block p-6 transition hover:-translate-y-1">

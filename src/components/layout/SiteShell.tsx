@@ -5,6 +5,8 @@ import { Leaf, Menu, Moon, Sun } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useGame } from "@/store/game";
 import { ACHIEVEMENTS } from "@/data/achievements";
+import { useAuth } from "@/contexts/AuthContext";
+import { supabase } from "@/lib/supabase";
 
 export const NAV = [
   { to: "/adventure", label: "Adventure" },
@@ -49,6 +51,88 @@ function DayNight() {
   );
 }
 
+
+function AuthButtons({
+  onNavigate,
+}: {
+  onNavigate?: () => void;
+}) {
+  const { user, loading } = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSignOut() {
+    setSigningOut(true);
+    setError("");
+
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+
+      onNavigate?.();
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Sign out failed."
+      );
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
+  if (loading) {
+    return <span className="text-sm">Checking session...</span>;
+  }
+
+  if (!user) {
+    return (
+      <div className="flex flex-wrap items-center gap-2">
+        <Link
+          to="/login"
+          onClick={onNavigate}
+          className="rounded-full border px-4 py-2 text-sm font-bold"
+        >
+          Sign In
+        </Link>
+
+        <Link
+          to="/signup"
+          onClick={onNavigate}
+          className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"
+        >
+          Join the Valley 🌱
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Link
+        to="/passport"
+        onClick={onNavigate}
+        className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"
+      >
+        My Passport 🌷
+      </Link>
+
+      <button
+        type="button"
+        onClick={handleSignOut}
+        disabled={signingOut}
+        className="rounded-full border px-4 py-2 text-sm font-bold disabled:opacity-50"
+      >
+        {signingOut ? "Signing out..." : "Sign Out"}
+      </button>
+
+      {error && (
+        <span role="alert" className="text-xs text-destructive">
+          {error}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export function SiteShell({ children }: { children: ReactNode }) {
   const night = useGame((s) => s.night);
   const [open, setOpen] = useState(false);
@@ -61,20 +145,20 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <span className="wood-sign grid size-9 place-items-center rounded-lg text-sm" aria-hidden>RSR</span>
             <span className="hidden sm:inline">Ready, Set, Rescue!</span>
           </Link>
-          <nav aria-label="Main" className="ml-4 hidden flex-1 flex-wrap gap-1 xl:flex">
-            {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="rounded-full px-3 py-1.5 text-sm font-semibold text-muted-foreground hover:bg-muted hover:text-foreground" activeProps={{ className: "bg-muted !text-foreground" }}>
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+          
+          <div className="mt-6 border-t pt-4 lg:hidden">
+            <AuthButtons onNavigate={() => setOpen(false)} />
+          </div>
           <div className="ml-auto flex items-center gap-2">
             <WalkthroughButton compact />
             <ProgressLeaves />
+            <div className="hidden md:block">
+              <AuthButtons />
+            </div>
             <DayNight />
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <button className="grid size-10 place-items-center rounded-full bg-muted xl:hidden" aria-label="Open menu">
+                <button className="grid size-10 place-items-center rounded-full bg-muted transition hover:bg-accent" aria-label="Open menu">
                   <Menu className="size-5" />
                 </button>
               </SheetTrigger>
@@ -88,6 +172,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
                     </Link>
                   ))}
                 </nav>
+                <div className="mt-6 border-t pt-4 lg:hidden">
+                    <AuthButtons onNavigate={() => setOpen(false)} />
+                </div>
               </SheetContent>
             </Sheet>
           </div>

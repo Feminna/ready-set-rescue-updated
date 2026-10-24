@@ -47,7 +47,7 @@ function Academy() {
   return (
     <>
       <PageHeader eyebrow="Safety Academy" title="The Village Library of Lessons">Learn in calm days. Answer each check to mark a lesson learned ({learned.length}/{LESSONS.length}).</PageHeader>
-      <div className="mx-auto -mt-8 max-w-4xl px-4 pb-16">
+      <div className="relative z-10 mx-auto -mt-8 max-w-4xl px-4 pb-16">
         <div className="parchment p-4">
           <div className="relative"><Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" /><Input aria-label="Search lessons" placeholder="Search lessons…" className="pl-9" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <div className="mt-3 flex flex-wrap gap-2">

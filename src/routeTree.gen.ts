@@ -17,6 +17,9 @@ import { Route as AdventureRouteImport } from './routes/adventure'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as GuardianChallengeRouteImport } from './routes/guardian-challenge'
 import { Route as JournalRouteImport } from './routes/journal'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PassportRouteImport } from './routes/passport'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ToolkitRouteImport } from './routes/toolkit'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
 import { Route as GamesGameIdRouteImport } from './routes/games.$gameId'
@@ -63,6 +66,21 @@ const JournalRoute = JournalRouteImport.update({
   path: '/journal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PassportRoute = PassportRouteImport.update({
+  id: '/passport',
+  path: '/passport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolkitRoute = ToolkitRouteImport.update({
   id: '/toolkit',
   path: '/toolkit',
@@ -98,6 +116,9 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/guardian-challenge': typeof GuardianChallengeRoute
   '/journal': typeof JournalRoute
+  '/login': typeof LoginRoute
+  '/passport': typeof PassportRoute
+  '/signup': typeof SignupRoute
   '/toolkit': typeof ToolkitRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/stories/$storyId': typeof StoriesStoryIdRoute
@@ -113,6 +134,9 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/guardian-challenge': typeof GuardianChallengeRoute
   '/journal': typeof JournalRoute
+  '/login': typeof LoginRoute
+  '/passport': typeof PassportRoute
+  '/signup': typeof SignupRoute
   '/toolkit': typeof ToolkitRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/stories/$storyId': typeof StoriesStoryIdRoute
@@ -129,6 +153,9 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/guardian-challenge': typeof GuardianChallengeRoute
   '/journal': typeof JournalRoute
+  '/login': typeof LoginRoute
+  '/passport': typeof PassportRoute
+  '/signup': typeof SignupRoute
   '/toolkit': typeof ToolkitRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/stories/$storyId': typeof StoriesStoryIdRoute
@@ -146,6 +173,9 @@ export interface FileRouteTypes {
     | '/community'
     | '/guardian-challenge'
     | '/journal'
+    | '/login'
+    | '/passport'
+    | '/signup'
     | '/toolkit'
     | '/games/$gameId'
     | '/stories/$storyId'
@@ -161,6 +191,9 @@ export interface FileRouteTypes {
     | '/community'
     | '/guardian-challenge'
     | '/journal'
+    | '/login'
+    | '/passport'
+    | '/signup'
     | '/toolkit'
     | '/games/$gameId'
     | '/stories/$storyId'
@@ -176,6 +209,9 @@ export interface FileRouteTypes {
     | '/community'
     | '/guardian-challenge'
     | '/journal'
+    | '/login'
+    | '/passport'
+    | '/signup'
     | '/toolkit'
     | '/games/$gameId'
     | '/stories/$storyId'
@@ -192,6 +228,9 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   GuardianChallengeRoute: typeof GuardianChallengeRoute
   JournalRoute: typeof JournalRoute
+  LoginRoute: typeof LoginRoute
+  PassportRoute: typeof PassportRoute
+  SignupRoute: typeof SignupRoute
   ToolkitRoute: typeof ToolkitRoute
   GamesGameIdRoute: typeof GamesGameIdRoute
   StoriesStoryIdRoute: typeof StoriesStoryIdRoute
@@ -257,6 +296,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/passport': {
+      id: '/passport'
+      path: '/passport'
+      fullPath: '/passport'
+      preLoaderRoute: typeof PassportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/toolkit': {
       id: '/toolkit'
       path: '/toolkit'
@@ -304,6 +364,9 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   GuardianChallengeRoute: GuardianChallengeRoute,
   JournalRoute: JournalRoute,
+  LoginRoute: LoginRoute,
+  PassportRoute: PassportRoute,
+  SignupRoute: SignupRoute,
   ToolkitRoute: ToolkitRoute,
   GamesGameIdRoute: GamesGameIdRoute,
   StoriesStoryIdRoute: StoriesStoryIdRoute,

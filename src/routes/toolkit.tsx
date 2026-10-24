@@ -49,7 +49,7 @@ function Toolkit() {
   return (
     <>
       <div className="no-print"><PageHeader eyebrow="Practical Toolkit" title="Get Ready at Home">Everything stays on this device. Nothing is sent anywhere.</PageHeader></div>
-      <div className="mx-auto -mt-8 max-w-4xl px-4 pb-16 print:mt-0">
+      <div className="relative z-10 mx-auto -mt-8 max-w-4xl px-4 pb-16 print:mt-0">
         <Tabs defaultValue="kit">
           <TabsList className="no-print mb-4 h-auto w-full bg-muted p-1">
             <TabsTrigger value="kit" className="flex-1 py-2 font-bold">Emergency Kit Checklist</TabsTrigger>

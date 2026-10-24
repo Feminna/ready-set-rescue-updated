@@ -35,7 +35,7 @@ function Guardian() {
   return (
     <>
       <div className="no-print"><PageHeader eyebrow="Town Square" title="The Guardian Challenge">{GUARDIAN_QUESTIONS.length} questions · score {PASS} to become a Village Guardian.</PageHeader></div>
-      <div className="mx-auto -mt-8 max-w-3xl px-4 pb-16 print:mt-0">
+      <div className="relative z-10 mx-auto -mt-8 max-w-3xl px-4 pb-16 print:mt-0">
         {!unlocked && !s.guardian.passed ? (
           <Panel className="text-center">
             <Shield className="mx-auto size-12 text-primary" />

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader, Panel } from "@/components/layout/PageHeader";
-import { Input } from "@/components/ui/input";
-import { useGame } from "@/store/game";
+
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -16,19 +15,18 @@ export const Route = createFileRoute("/about")({
 });
 
 function About() {
-  const { digitalId, set } = useGame();
   const rows: [string, React.ReactNode][] = [
     ["Created for", "SSN Youth Red Cross — October 2026 Monthly Theme-Based Challenge"],
     ["Theme", "From Preparedness to Humanity – Building Resilient Communities"],
     ["College", "Sri Sivasubramaniya Nadar College of Engineering"],
     ["Department", "Computer Science and Engineering"],
     ["Student", "Feminna G."],
-    ["Digital ID", <Input key="id" aria-label="Digital ID" placeholder="Enter your Digital ID" value={digitalId} maxLength={40} onChange={(e) => set({ digitalId: e.target.value })} className="max-w-xs bg-background/70" />],
+    ["Digital ID", "2411000"],
   ];
   return (
     <>
       <PageHeader eyebrow="About" title="Ready, Set, Rescue!">An Interactive Humanitarian Preparedness Adventure</PageHeader>
-      <div className="mx-auto -mt-8 max-w-3xl space-y-6 px-4 pb-16">
+      <div className="relative z-10 mx-auto -mt-8 max-w-3xl space-y-6 px-4 pb-16">
         <Panel>
           <dl className="divide-y divide-border">
             {rows.map(([k, v]) => (

@@ -43,7 +43,7 @@ function Community() {
   return (
     <>
       <PageHeader eyebrow="Community" title="From Preparedness to Humanity">A resilient village is a kind village.</PageHeader>
-      <div className="mx-auto -mt-8 grid max-w-6xl gap-6 px-4 pb-16 lg:grid-cols-[1fr_380px]">
+      <div className="relative z-10 mx-auto -mt-8 grid max-w-6xl gap-6 px-4 pb-16 lg:grid-cols-[1fr_380px]">
         <div className="grid gap-4 sm:grid-cols-2">
           {TOPICS.map((x) => (
             <Panel key={x.t} className="!p-5">

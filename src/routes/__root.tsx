@@ -1,3 +1,4 @@
+import { AuthProvider } from "@/contexts/AuthContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -118,16 +119,19 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AchievementWatcher />
-      <SiteShell>
-        <Outlet />
-      </SiteShell>
-      <Toaster position="top-center" />
+      <AuthProvider>
+        <AchievementWatcher />
+        <SiteShell>
+          <Outlet />
+        </SiteShell>
+        <Toaster position="top-center" />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

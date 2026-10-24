@@ -24,7 +24,7 @@ function Achievements() {
   return (
     <>
       <PageHeader eyebrow="Badges" title="Your Badge Collection">{achievements.length} of {ACHIEVEMENTS.length} earned · {xp} XP</PageHeader>
-      <div className="mx-auto -mt-8 max-w-5xl px-4 pb-16">
+      <div className="relative z-10 mx-auto -mt-8 max-w-5xl px-4 pb-16">
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ACHIEVEMENTS.map((a, i) => {
             const got = achievements.includes(a.id);
