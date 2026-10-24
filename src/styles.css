@@ -1,0 +1,223 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant night (&:where(.night, .night *));
+
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-parchment: var(--parchment);
+  --color-parchment-edge: var(--parchment-edge);
+  --color-wood: var(--wood);
+  --color-wood-dark: var(--wood-dark);
+  --color-wood-foreground: var(--wood-foreground);
+  /* scenery */
+  --color-sky: var(--sky);
+  --color-sky-low: var(--sky-low);
+  --color-hill-far: var(--hill-far);
+  --color-hill-mid: var(--hill-mid);
+  --color-hill-near: var(--hill-near);
+  --color-mountain: var(--mountain);
+  --color-tree: var(--tree);
+  --color-water: var(--water);
+  --color-path: var(--path);
+  --color-wall: var(--wall);
+  --color-roof: var(--roof);
+  --color-roof-alt: var(--roof-alt);
+  --color-window: var(--window);
+  --color-flower-a: var(--flower-a);
+  --color-flower-b: var(--flower-b);
+  --color-flower-c: var(--flower-c);
+  --color-glow: var(--glow);
+  --color-cloud: var(--cloud);
+  --color-butter: var(--butter);
+  --color-peach: var(--peach);
+  --color-rose: var(--rose);
+  --color-sage: var(--sage);
+  --color-forest: var(--forest);
+}
+
+:root {
+  --radius: 1rem;
+  /* Daytime palette */
+  --background: oklch(0.982 0.022 88);      /* cream #FFF8E8 */
+  --foreground: oklch(0.33 0.04 50);        /* deep brown */
+  --card: oklch(0.975 0.03 88);
+  --card-foreground: oklch(0.33 0.04 50);
+  --popover: oklch(0.982 0.022 88);
+  --popover-foreground: oklch(0.33 0.04 50);
+  --primary: oklch(0.49 0.06 155);          /* forest #466E55 */
+  --primary-foreground: oklch(0.982 0.022 88);
+  --secondary: oklch(0.78 0.06 140);        /* sage */
+  --secondary-foreground: oklch(0.3 0.05 155);
+  --muted: oklch(0.94 0.03 90);
+  --muted-foreground: oklch(0.48 0.04 55);
+  --accent: oklch(0.89 0.09 88);            /* butter */
+  --accent-foreground: oklch(0.33 0.04 50);
+  --destructive: oklch(0.58 0.15 28);
+  --destructive-foreground: oklch(0.982 0.022 88);
+  --success: oklch(0.56 0.11 150);
+  --success-foreground: oklch(0.982 0.022 88);
+  --border: oklch(0.85 0.04 75);
+  --input: oklch(0.85 0.04 75);
+  --ring: oklch(0.49 0.06 155);
+  --parchment: oklch(0.96 0.04 85);
+  --parchment-edge: oklch(0.82 0.06 70);
+  --wood: oklch(0.47 0.05 55);              /* brown #785B46 */
+  --wood-dark: oklch(0.36 0.045 50);
+  --wood-foreground: oklch(0.97 0.03 88);
+
+  --sky: oklch(0.9 0.045 220);              /* #C7E8F4 */
+  --sky-low: oklch(0.95 0.035 95);
+  --mountain: oklch(0.78 0.04 230);
+  --hill-far: oklch(0.8 0.06 140);          /* sage */
+  --hill-mid: oklch(0.74 0.09 140);         /* meadow */
+  --hill-near: oklch(0.66 0.1 142);
+  --tree: oklch(0.49 0.06 155);
+  --water: oklch(0.76 0.07 225);
+  --path: oklch(0.88 0.06 80);
+  --wall: oklch(0.97 0.025 85);
+  --roof: oklch(0.8 0.08 40);               /* peach */
+  --roof-alt: oklch(0.79 0.07 5);           /* rose */
+  --window: oklch(0.88 0.04 220);
+  --flower-a: oklch(0.79 0.07 5);
+  --flower-b: oklch(0.89 0.09 88);
+  --flower-c: oklch(0.98 0.01 90);
+  --glow: oklch(0.86 0.1 80);
+  --cloud: oklch(0.99 0.01 90);
+  --butter: oklch(0.89 0.09 88);
+  --peach: oklch(0.83 0.07 45);
+  --rose: oklch(0.8 0.07 5);
+  --sage: oklch(0.8 0.05 140);
+  --forest: oklch(0.49 0.06 155);
+
+  --shadow-soft: 0 10px 30px -12px oklch(0.36 0.045 50 / 0.35);
+  --shadow-wood: 0 4px 0 0 var(--wood-dark), 0 8px 18px -6px oklch(0.3 0.04 50 / 0.45);
+}
+
+.night {
+  --background: oklch(0.3 0.05 265);        /* twilight */
+  --foreground: oklch(0.94 0.025 88);       /* moonlight */
+  --card: oklch(0.34 0.05 262);
+  --card-foreground: oklch(0.94 0.025 88);
+  --popover: oklch(0.34 0.05 262);
+  --popover-foreground: oklch(0.94 0.025 88);
+  --primary: oklch(0.85 0.1 80);            /* lantern */
+  --primary-foreground: oklch(0.28 0.05 265);
+  --secondary: oklch(0.47 0.05 260);
+  --secondary-foreground: oklch(0.94 0.025 88);
+  --muted: oklch(0.37 0.05 262);
+  --muted-foreground: oklch(0.8 0.03 260);
+  --accent: oklch(0.47 0.05 260);
+  --accent-foreground: oklch(0.94 0.025 88);
+  --success: oklch(0.72 0.1 155);
+  --border: oklch(0.5 0.05 262);
+  --input: oklch(0.5 0.05 262);
+  --ring: oklch(0.85 0.1 80);
+  --parchment: oklch(0.37 0.05 262);
+  --parchment-edge: oklch(0.55 0.06 70);
+  --wood: oklch(0.42 0.04 55);
+  --wood-dark: oklch(0.28 0.03 50);
+
+  --sky: oklch(0.26 0.05 265);
+  --sky-low: oklch(0.4 0.06 262);
+  --mountain: oklch(0.36 0.05 262);
+  --hill-far: oklch(0.42 0.04 200);
+  --hill-mid: oklch(0.43 0.04 175);         /* pine */
+  --hill-near: oklch(0.38 0.04 175);
+  --tree: oklch(0.3 0.035 175);
+  --water: oklch(0.45 0.05 255);
+  --path: oklch(0.5 0.04 70);
+  --wall: oklch(0.6 0.03 260);
+  --roof: oklch(0.48 0.05 30);
+  --roof-alt: oklch(0.46 0.05 5);
+  --window: oklch(0.85 0.1 80);
+  --flower-a: oklch(0.6 0.06 5);
+  --flower-b: oklch(0.75 0.08 85);
+  --flower-c: oklch(0.85 0.02 260);
+  --cloud: oklch(0.5 0.04 262);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+}
+
+@utility parchment {
+  background-color: var(--parchment);
+  border: 2px solid var(--parchment-edge);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-soft), inset 0 0 40px oklch(0.75 0.06 70 / 0.18);
+}
+@utility wood-sign {
+  background: linear-gradient(180deg, var(--wood), var(--wood-dark));
+  color: var(--wood-foreground);
+  box-shadow: var(--shadow-wood);
+}
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility scene-sky {
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky-low) 100%);
+}
+
+@keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(112%); } }
+@keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes flutter { 0%,100% { transform: translate(0,0); } 25% { transform: translate(14px,-10px); } 50% { transform: translate(28px,2px); } 75% { transform: translate(10px,8px); } }
+@keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes cape { 0%,100% { transform: skewX(0deg); } 50% { transform: skewX(-8deg); } }
+
+@utility anim-drift { animation: drift 90s linear infinite; }
+@utility anim-sway { animation: sway 4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+@utility anim-bob { animation: bob 2.4s ease-in-out infinite; }
+@utility anim-flutter { animation: flutter 9s ease-in-out infinite; }
+@utility anim-twinkle { animation: twinkle 3s ease-in-out infinite; }
+@utility anim-glow { animation: glow 3.5s ease-in-out infinite; }
+@utility anim-cape { animation: cape 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
